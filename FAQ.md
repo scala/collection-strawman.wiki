@@ -2,6 +2,8 @@ This page should evolve over time, but already be useful now. When more official
 
 # Collection Users
 
+## What should I use isntead of `collection.breakOut`?
+
 ## Are there new collection types?
 
 ## Are there new operations on collections?
@@ -20,6 +22,8 @@ No, there are no plans to change the `scala.Seq` alias.
 Historical discussion: https://groups.google.com/forum/#!topic/scala-internals/g_-gIWgB8Os
 
 # Collection Implementers
+
+## `CanBuildFrom` no longer exists - what were its uses and how can they be replaced?
 
 ## How can I write generic extension methods?
 
