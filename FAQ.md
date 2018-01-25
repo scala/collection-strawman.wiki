@@ -2,7 +2,9 @@ This page should evolve over time, but already be useful now. When more official
 
 # Collection Users
 
-## What should I use isntead of `collection.breakOut`?
+## What are the breaking changes?
+  - `collection.breakOut` no longer exists
+  - Method `to[C]` was removed
 
 ## Are there new collection types?
 
