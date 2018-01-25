@@ -9,6 +9,7 @@ This page should evolve over time, but already be useful now. When more official
   - `SynchronizedX` no longer exist
   - `SeqForwarder` no longer exists
   - Implicit conversions between Scala and Java collections no longer exist (`convert.ImplicitConversions` / `ImplicitConversionsToJava` / `ImplicitConversionsToScala`) -- NOTE: they are not deprecated in 2.12.
+  - `MutableList` is no longer public
 
 ## Are there new collection types?
 
