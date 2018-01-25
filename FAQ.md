@@ -7,6 +7,7 @@ This page should evolve over time, but already be useful now. When more official
   - Method `to[C]` was removed
   - `MapProxy`, `SetProxy` no longer exist
   - `SynchronizedX` no longer exist
+  - `SeqForwarder` no longer exists
   - Implicit conversions between Scala and Java collections no longer exist (`convert.ImplicitConversions` / `ImplicitConversionsToJava` / `ImplicitConversionsToScala`) -- NOTE: they are not deprecated in 2.12.
 
 ## Are there new collection types?
