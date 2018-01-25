@@ -5,6 +5,8 @@ This page should evolve over time, but already be useful now. When more official
 ## What are the breaking changes?
   - `collection.breakOut` no longer exists
   - Method `to[C]` was removed
+  - `MapProxy`, `SetProxy` no longer exist
+  - `SynchronizedX` no longer exist
 
 ## Are there new collection types?
 
