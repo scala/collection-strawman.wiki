@@ -12,10 +12,13 @@ This page should evolve over time, but already be useful now. When more official
   - `MutableList` is no longer public
   - `TreeMap` / `TreeSet` / `BitSet`: the `to` method is now called `rangeTo`
   - `immutable.Set/Map`: the `+` method no longer has an overload accepting multiple values, so `Set(1) + (2, 3)` is now `Set(1) + 2 + 3`
-  - `mutable.Set/Map` no longer has a `+` method, so `mutable.Set(1) + 2` is now `mutable.Set(1).clone() += 2`
+  - `mutable.Set/Map` no longer has a `+` method, so `mutable.Set(1) + 2` is now `mutable.Set(1).clone() += 2` (https://github.com/scala/collection-strawman/issues/375)
   - `mutable.Set/Map` no longer has an `updated` method, so `mutable.Map(1 -> 2).updated(1, 3)` is no `mutable.Map(1 -> 2).clone() += 1 -> 3`
   - `Iterable` no longer has a `sameElements` method, call `.iterator()` first
   - `colleciton.Seq.union` no longer exists, use `++`
+  - `collection.Map` no longer has a `--` method
+  - `LinearSeq` no longer has a companion-apply, use `List()`
+
 
 ## Are there new collection types?
 
