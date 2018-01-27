@@ -18,6 +18,7 @@ This page should evolve over time, but already be useful now. When more official
   - `colleciton.Seq.union` no longer exists, use `++`
   - `collection.Map` no longer has a `--` method
   - `LinearSeq` no longer has a companion-apply, use `List()`
+  - `HashSet.remove` now returns an `Option[A]` instead of a `Boolean`
 
 
 ## Are there new collection types?
