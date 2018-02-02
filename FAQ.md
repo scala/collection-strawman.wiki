@@ -16,7 +16,7 @@ This page should evolve over time, but already be useful now. When more official
   - `mutable.Set/Map` no longer has an `updated` method, so `mutable.Map(1 -> 2).updated(1, 3)` is no `mutable.Map(1 -> 2).clone() += 1 -> 3`
   - `Iterable` no longer has a `sameElements` method, call `.iterator()` first
   - `colleciton.Seq.union` no longer exists, use `++`
-  - `collection.Map` no longer has a `--` method
+  - `collection.Map` no longer has `-` or `--` methods
   - `LinearSeq` no longer has a companion-apply, use `List()`
   - `HashSet.remove` now returns an `Option[A]` instead of a `Boolean`
   - `Iterable.partition` invokes `iterator` twice and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal.
