@@ -36,7 +36,7 @@ This page should evolve over time, but already be useful now. When more official
 
 ## Does `scala.Seq` change to mean `scala.collection.immutable.Seq`?
 
-No, there are no plans to change the `scala.Seq` alias.
+We have plans to change the `scala.Seq` alias, https://github.com/scala/collection-strawman/issues/149.
 
 Historical discussion: https://groups.google.com/forum/#!topic/scala-internals/g_-gIWgB8Os
 
