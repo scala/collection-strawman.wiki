@@ -21,6 +21,7 @@ This page should evolve over time, but already be useful now. When more official
   - `HashSet.remove` now returns an `Option[A]` instead of a `Boolean`
   - `Iterable.partition` invokes `iterator` twice and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal.
   - `List.union` no longer exists, use `:::`
+  - `Stream.append` is now `Stream.lazyAppendAll`, is now `LazyList.lazyAppendAll`
 
 
 ## Are there new collection types?
