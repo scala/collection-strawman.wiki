@@ -26,6 +26,17 @@ This page should evolve over time, but already be useful now. When more official
 
 ## Are there new collection types?
 
+The `collections-contrib` artifact provides decorators enriching the collections with new operations. You can
+think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
+we might eventually move them.
+
+The following collections are provided:
+
+- `MultiSet` (both mutable and immutable)
+- `SortedMultiSet` (both mutable and immutable)
+- `MultiDict` (both mutable and immutable)
+- `SortedMultiDict` (both mutable and immutable)
+
 ## Are there new operations on collections?
 
 The `collections-contrib` artifact provides decorators enriching the collections with new operations. You can
