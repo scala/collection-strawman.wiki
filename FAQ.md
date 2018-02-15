@@ -22,8 +22,7 @@ This page should evolve over time, but already be useful now. When more official
   - `HashSet.remove` now returns an `Option[A]` instead of a `Boolean`
   - `Iterable.partition` invokes `iterator` twice and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal.
   - `List.union` no longer exists, use `:::`
-  - `Stream.append` is now `Stream.lazyAppendAll`, is now `LazyList.lazyAppendAll`
-
+  - `Stream.append` is now `Stream.lazyAppendedAll`
 
 ## Are there new collection types?
 
@@ -32,9 +31,14 @@ This page should evolve over time, but already be useful now. When more official
 ## Are there new implementations of existing collection types (changes in performance characteristics)?
 
 ## How do I cross-build my project against Scala 2.12 and Scala 2.13?
+
   - Compat library
   - Accept some deprecation warnings (?)
   - sbt's version-specific source folders if necessary, but should not be
+
+Examples
+  - https://github.com/scala/scala-parser-combinators/pull/134/files
+  - https://github.com/scala/scala-xml/compare/master...lrytz:newCollections?expand=1
 
 ## Does `scala.Seq` change to mean `scala.collection.immutable.Seq`?
 
@@ -73,9 +77,3 @@ these operations to return a more specific type.
 `immutable.Map`| `updated`, `transform`
 `SortedMap`    | `map`, `flatMap`, `collect`, `concat`
 `immutable.SortedMap` | `updated`
-
-## How can I cross-build my collection implementation against 2.12 and 2.13?
-
-Examples
-  - https://github.com/scala/scala-parser-combinators/pull/134/files
-  - https://github.com/scala/scala-xml/compare/master...lrytz:newCollections?expand=1
