@@ -76,6 +76,10 @@ We have plans to change the `scala.Seq` alias, https://github.com/scala/collecti
 
 Historical discussion: https://groups.google.com/forum/#!topic/scala-internals/g_-gIWgB8Os
 
+## New deprecations
+
+  - `ArraySeq` is deprecated. 2.12 had both `WrappedArray` and `ArraySeq`, where `WrappedArray` has specialized subclasses for primitive arrays. `ArraySeq` is backed by an object array, primitives are boxed. In 2.13, `WrappedArray` can be used either way for primitive arrays (TODO: document how).
+
 # Collection Implementers
 
 ## `CanBuildFrom` no longer exists - what were its uses and how can they be replaced?
