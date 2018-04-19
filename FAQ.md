@@ -24,6 +24,22 @@ This page should evolve over time, but already be useful now. When more official
   - `List.union` no longer exists, use `:::`
   - `Stream.append` is now `Stream.lazyAppendedAll`
   - `scala.Seq[+A]` is now `scala.collection.immutable.Seq[A]` (this also affects varargs methods).
+  - The new collections makes more use of overloading. For instance, `Map.map` is overloaded:
+
+        scala> Map(1 -> "a").map
+          def map[B](f: ((Int, String)) => B): scala.collection.immutable.Iterable[B]
+          def map[K2, V2](f: ((Int, String)) => (K2, V2)): scala.collection.immutable.Map[K2,V2]
+
+    Type inference has been improved so that `Map(1 -> "a").map(x => (x._1 + 1, x._2))` works, the compiler can infer the parameter type for the function literal. However, using a method reference in 2.13.0-M4 does not work, and an explicit eta-expansion is necessary:
+
+        scala> def f(t: (Int, String)) = (t._1 + 1, t._2)
+        scala> Map(1 -> "a").map(f)
+                                ^
+              error: missing argument list for method f
+              Unapplied methods are only converted to functions when a function type is expected.
+              You can make this conversion explicit by writing `f _` or `f(_)` instead of `f`.
+        scala> Map(1 -> "a").map(f _)
+        res10: scala.collection.immutable.Map[Int,String] = ChampHashMap(2 -> a)
 
 ## Are there new collection types?
 
