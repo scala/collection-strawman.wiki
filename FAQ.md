@@ -30,7 +30,7 @@ This page should evolve over time, but already be useful now. When more official
           def map[B](f: ((Int, String)) => B): scala.collection.immutable.Iterable[B]
           def map[K2, V2](f: ((Int, String)) => (K2, V2)): scala.collection.immutable.Map[K2,V2]
 
-    Type inference has been improved so that `Map(1 -> "a").map(x => (x._1 + 1, x._2))` works, the compiler can infer the parameter type for the function literal. However, using a method reference in 2.13.0-M4 does not work, and an explicit eta-expansion is necessary:
+    Type inference has been improved so that `Map(1 -> "a").map(x => (x._1 + 1, x._2))` works, the compiler can infer the parameter type for the function literal. However, using a method reference in 2.13.0-M4 (improvement are on the way for 2.13.0) does not work, and an explicit eta-expansion is necessary:
 
         scala> def f(t: (Int, String)) = (t._1 + 1, t._2)
         scala> Map(1 -> "a").map(f)
