@@ -40,6 +40,7 @@ This page should evolve over time, but already be useful now. When more official
               You can make this conversion explicit by writing `f _` or `f(_)` instead of `f`.
         scala> Map(1 -> "a").map(f _)
         res10: scala.collection.immutable.Map[Int,String] = ChampHashMap(2 -> a)
+  - StreamView no longer exists https://github.com/scala/collection-strawman/issues/543
 
 ## Are there new collection types?
 
