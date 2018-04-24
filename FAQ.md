@@ -41,7 +41,7 @@ This page should evolve over time, but already be useful now. When more official
 
 ## Are there new collection types?
 
-The `[scala-collections-contrib](https://github.com/scala/scala-collection-contrib)` module provides decorators enriching the collections with new operations. You can
+The [`scala-collection-contrib`](https://github.com/scala/scala-collection-contrib) module provides decorators enriching the collections with new operations. You can
 think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
 we might eventually move them.
 
@@ -54,7 +54,7 @@ The following collections are provided:
 
 ## Are there new operations on collections?
 
-The `scala-collections-contrib` module provides decorators enriching the collections with new operations. You can
+The `scala-collection-contrib` module provides decorators enriching the collections with new operations. You can
 think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
 we might eventually move them.
 
