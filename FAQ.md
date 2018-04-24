@@ -4,25 +4,22 @@ This page should evolve over time, but already be useful now. When more official
 
 ## What are the breaking changes?
   - `collection.breakOut` no longer exists
-  - Method `to[C]` was removed
+  - Method `to[C]` was removed (Note: it might be reintroduced but deprecated)
   - `MapProxy`, `SetProxy` no longer exist
   - `SynchronizedX` no longer exist
   - `SeqForwarder` no longer exists
-  - Implicit conversions between Scala and Java collections no longer exist (`convert.ImplicitConversions` / `ImplicitConversionsToJava` / `ImplicitConversionsToScala`) -- NOTE: they are not deprecated in 2.12.
   - `MutableList` is no longer public
-  - `TreeMap` / `TreeSet` / `BitSet`: the `to` method is now called `rangeTo`
+  - `TreeMap` / `TreeSet` / `BitSet`: the `to`, `until` and `from` methods are now called `rangeTo`, `rangeUntil` and `rangeFrom`, respectively.
   - `immutable.Set/Map`: the `+` method no longer has an overload accepting multiple values, so `Set(1) + (2, 3)` is now `Set(1) + 2 + 3`
   - `mutable.Set/Map` no longer has a `+` method, so `mutable.Set(1) + 2` is now `mutable.Set(1).clone() += 2` (https://github.com/scala/collection-strawman/issues/375)
   - `mutable.Set/Map` no longer has an `updated` method, so `mutable.Map(1 -> 2).updated(1, 3)` is no `mutable.Map(1 -> 2).clone() += 1 -> 3`
   - `Iterable` no longer has a `sameElements` method, call `.iterator()` first
-  - `colleciton.Seq.union` no longer exists, use `++`
+  - `collection.Seq.union` is deprecated, use `++`
   - `collection.Set/Map` no longer have `+` methods, so use `++` (???)
   - `collection.Map` no longer has `-` or `--` methods
   - `LinearSeq` no longer has a companion-apply, use `List()`
-  - `HashSet.remove` now returns an `Option[A]` instead of a `Boolean`
-  - `Iterable.partition` invokes `iterator` twice and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal.
-  - `List.union` no longer exists, use `:::`
-  - `Stream.append` is now `Stream.lazyAppendedAll`
+  - `Iterable.partition` invokes `iterator` twice on non-strict collections and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal.
+  - `Stream.append` is deprecated, use `Stream.lazyAppendedAll`
   - `scala.Seq[+A]` is now `scala.collection.immutable.Seq[A]` (this also affects varargs methods).
   - The new collections makes more use of overloading. For instance, `Map.map` is overloaded:
 
@@ -44,7 +41,7 @@ This page should evolve over time, but already be useful now. When more official
 
 ## Are there new collection types?
 
-The `collections-contrib` artifact provides decorators enriching the collections with new operations. You can
+The `[scala-collections-contrib](https://github.com/scala/scala-collection-contrib)` module provides decorators enriching the collections with new operations. You can
 think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
 we might eventually move them.
 
@@ -57,7 +54,7 @@ The following collections are provided:
 
 ## Are there new operations on collections?
 
-The `collections-contrib` artifact provides decorators enriching the collections with new operations. You can
+The `scala-collections-contrib` module provides decorators enriching the collections with new operations. You can
 think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
 we might eventually move them.
 
@@ -78,6 +75,12 @@ The following operations are provided:
 
 ## Are there new implementations of existing collection types (changes in performance characteristics)?
 
+The default `Set` and `Map` are backed by a `ChampHashSet` and a `ChampHashMap`, respectively. The performance characteristics are the same but the
+operation implementations are faster. These data structures also have a lower memory footprint.
+
+`mutable.Queue` and `mutable.Stack` now use `mutable.ArrayDeque`. This data structure supports constant time index access, and amortized constant time
+insert and remove operations.
+
 ## How do I cross-build my project against Scala 2.12 and Scala 2.13?
 
   - Compat library
@@ -87,12 +90,7 @@ The following operations are provided:
 Examples
   - https://github.com/scala/scala-parser-combinators/pull/134/files
   - https://github.com/scala/scala-xml/compare/master...lrytz:newCollections?expand=1
-
-## Does `scala.Seq` change to mean `scala.collection.immutable.Seq`?
-
-We have plans to change the `scala.Seq` alias, https://github.com/scala/collection-strawman/issues/149.
-
-Historical discussion: https://groups.google.com/forum/#!topic/scala-internals/g_-gIWgB8Os
+  - Some other examples are listed here: https://github.com/scala/community-builds/issues/710
 
 ## New deprecations
 
