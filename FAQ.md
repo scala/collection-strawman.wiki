@@ -67,7 +67,23 @@ The following collections are provided:
 
 ## Are there new operations on collections?
 
-The `scala-collection-contrib` module provides decorators enriching the collections with new operations. You can
+### Partitionning operations
+
+The following new operations are available:
+
+~~~ scala
+def groupMap[K, B](key: A => K)(f: A => B): Map[K, CC[B]] // (Where `CC` can be `List`, for instance)
+def groupMapReduce[K, B](key: A => K)(f: A => B)(g: (B, B) => B): Map[K, B]
+~~~
+
+`groupMap` is equivalent to `groupBy(key).mapValues(_.map(f))`.
+`groupMapReduce` is equivalent to `groupBy(key).mapValues(_.map(f).reduce(g))`.
+
+You typically want to replace existing calls to
+
+### Other operations
+
+Additional operations are provided by the `scala-collection-contrib` module. You can
 think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
 we might eventually move them.
 
