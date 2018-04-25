@@ -8,7 +8,7 @@ This page should evolve over time, but already be useful now. When more official
   - `MapProxy`, `SetProxy` no longer exist
   - `SynchronizedX` no longer exist
   - `SeqForwarder` no longer exists
-  - `MutableList` is no longer public
+  - `MutableList` no longer exists
   - `TreeMap` / `TreeSet` / `BitSet`: the `to`, `until` and `from` methods are now called `rangeTo`, `rangeUntil` and `rangeFrom`, respectively.
   - `immutable.Set/Map`: the `+` method no longer has an overload accepting multiple values, so `Set(1) + (2, 3)` is now `Set(1) + 2 + 3`
   - `mutable.Set/Map` no longer has a `+` method, so `mutable.Set(1) + 2` is now `mutable.Set(1).clone() += 2` (https://github.com/scala/collection-strawman/issues/375)
