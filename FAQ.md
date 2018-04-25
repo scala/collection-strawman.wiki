@@ -7,21 +7,21 @@ The following table summarizes the main changes:
 
 | Description | Old Code | New Code | Automatic Migration Rule |
 | ----------- | -------- | -------- | ------------------------ |
-| Method `to[C[_]]` has been removed (it might be reintroduced but deprecated, though) | `xs.to[List]` | `xs.to(List)` | `v0` |
+| Method `to[C[_]]` has been removed (it might be reintroduced but deprecated, though) | `xs.to[List]` | `xs.to(List)` | `NewCollections` |
 | `SortedSet`: the `to`, `until` and `from` methods are now called `rangeTo`, `rangeUntil` and `rangeFrom`, respectively | `xs.until(42)` | `xs.rangeUntil(42)` | |
 | `immutable.Set/Map`: the `+` operation no longer has an overload accepting multiple values | `Set(1) + (2, 3)` | `Set(1) + 2 + 3` | |
 | `mutable.Set/Map` no longer have a `+` operation | `mutable.Set(1) + 2` | `mutable.Set(1).clone() += 2` | |
 | `mutable.Set/Map` no longer have an `updated` method | `mutable.Map(1 -> 2).updated(1, 3)` | `mutable.Map(1 -> 2).clone() += 1 -> 3` | |
 | `collection.Set/Map` no longer have `+` and `-` operations | `xs + 1 - 2` | `xs ++ Set(1) -- Set(2)` | |
 | `collection.Map` no longer have `--` operation | | | |
-| `Traversable` and `TraversableOnce` are replaced with `Iterable` and `IterableOnce`, respectively | `def f(xs: Traversable[Int]): Unit` | `def f(xs: Iterable[Int]): Unit` | `v0` |
-| `Stream` is replaced with `LazyList` | `Stream.from(1)` | `LazyList.from(1)` | `v0` |
+| `Traversable` and `TraversableOnce` are replaced with `Iterable` and `IterableOnce`, respectively | `def f(xs: Traversable[Int]): Unit` | `def f(xs: Iterable[Int]): Unit` | `NewCollections` |
+| `Stream` is replaced with `LazyList` | `Stream.from(1)` | `LazyList.from(1)` | `NewCollections` |
 | `Seq#union` is replaced with `concat` | `xs.union(ys)` | `xs.concat(ys)` | |
-| `Stream#append` is replaced with `lazyAppendAll` | `xs.append(ys)` | `xs.lazyAppendAll(ys)` | `v0` |
-| `IterableOnce#toIterator` is replaced with `IterableOnce#iterator()` | `xs.toIterator` | `xs.iterator()` | `v0` |
-| `copyToBuffer` has been deprecated | `xs.copyToBuffer(buffer)` | `buffer ++= xs` | `v0` |
+| `Stream#append` is replaced with `lazyAppendAll` | `xs.append(ys)` | `xs.lazyAppendAll(ys)` | `NewCollections` |
+| `IterableOnce#toIterator` is replaced with `IterableOnce#iterator()` | `xs.toIterator` | `xs.iterator()` | `NewCollections` |
+| `copyToBuffer` has been deprecated | `xs.copyToBuffer(buffer)` | `buffer ++= xs` | `NewCollections` |
 | `Iterable` no longer has a `sameElements` operation | `xs1.sameElements(xs2)` | `xs1.iterator().sameElements(xs2)` | |
-| `TupleNZipped` has been replaced with `LazyZipN` | `(xs, ys).zipped` | `xs.lazyZip(ys)` | `v0` |
+| `TupleNZipped` has been replaced with `LazyZipN` | `(xs, ys).zipped` | `xs.lazyZip(ys)` | `NewCollections` |
 | `collection.breakOut` no longer exists | `val xs: List[Int] = ys.map(f)(collection.breakOut)` | `val xs = ys.view.map(f).to(List)` | |
 | `LinearSeq` no longer has a companion-apply | `LinearSeq(1, 2, 3)` | `List(1, 2, 3)` | |
 | `MapProxy`, `SetProxy`, `SynchronizedX` no longer exist | | | |
