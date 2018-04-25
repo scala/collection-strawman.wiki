@@ -51,6 +51,8 @@ Other notable changes are:
               You can make this conversion explicit by writing `f _` or `f(_)` instead of `f`.
         scala> Map(1 -> "a").map(f _)
         res10: scala.collection.immutable.Map[Int,String] = ChampHashMap(2 -> a)
+  - `View`s have been completely redesigned and we expect their usage to have a more predictable evaluation model.
+    You can read more about the new design [here](http://scala-lang.org/blog/2017/11/28/view-based-collections.html).
 
 ## Are there new collection types?
 
