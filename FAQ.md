@@ -152,7 +152,87 @@ Examples
 
 ## `CanBuildFrom` no longer exists - what were its uses and how can they be replaced?
 
+`CanBuildFrom` was used to:
+  - generically implement transformation operations whose return type could
+    vary according to the type of collection elements (ie mapping a `Char` to a `Char` in a `String`
+    returns a `String`, but mapping a `Char` to an `Int` returns a `IndexedSeq[Int]`),
+  - abstract over the arity of collection type constructors (ie `List[_]` vs `Map[_, _]`),
+  - abstract over implicit parameters required to perform a transformation operations (ie mapping an `A` to a `B` in `SortedSet[A]`
+    requires an implicit `Ordering[B]` to return a `SortedSet[B]`),
+  - provide type-driven builders to implement generic transformation methods (eg `Future.traverse`).
+
+The first three points are now handled using overloading. This means that `Map[K, V]` has two overloads of `map`,
+one that takes a `(K, V) => (K', V')` mapping function and returns a `Map[K', V']`, and one that takes a
+`(K, V) => A` mapping function and returns an `Iterable[A]`.
+
+You can find more information about the design [here](http://scala-lang.org/blog/2017/05/30/tribulations-canbuildfrom.html).
+
+To address the last point, there is a `BuildFrom` typeclass that works exactly like the former `CanBuildFrom`. See the next section
+for examples of use.
+
 ## How can I write generic extension methods?
+
+Depending on the level of desired genericity, several solutions can apply, with different complexity.
+
+### Write an operation that can consume any collection
+
+Take an `IterableOnce[A]` as parameter, or an `Iterable[A]` if you need more than one
+traversals:
+
+~~~ scala
+implicit class SumByOperation[A](coll: IterableOnce[A]) {
+  def sumBy[B](f: A => B)(implicit num: Numeric[B]): B = {
+    val it = coll.iterator()
+    var result = f(it.next())
+    while (it.hasNext()) {
+      result = num.plus(result, it.next())
+    }
+    result
+  }
+}
+~~~
+
+### Write an operation that returns another collection
+
+Use `BuildFrom`:
+
+~~~ scala
+def optionSequence[CC[X] <: Iterable[X], A, To](xs: CC[Option[A]])(implicit bf: BuildFrom[CC[Option[A]], A, To]): Option[To] =
+  xs.foldLeft[Option[Builder[A, To]]](Some(bf.newBuilder(xs))) {
+    case (Some(builder), Some(a)) => Some(builder += a)
+    case _ => None
+  }.map(_.result())
+~~~
+
+The `optionSequence` operation can be used on any collection (but not on an `Array` or a `String`):
+
+~~~
+scala> optionSequence(List[Option[Int]](Some(1), Some(2), Some(3)))
+res1: Option[List[Int]] = Some(List(1, 2, 3))
+
+scala> optionSequence(Set[Option[(Int, String)]](Some(1 -> "foo"), Some(2 -> "bar")))(TreeMap) // Force the result type
+res4: Option[scala.collection.immutable.TreeMap[Int,String]] = Some(TreeMap(1 -> foo, 2 -> bar))
+~~~
+
+### Write an operation that can also be applied to a `View`, an `Array` or `String`
+
+For more advanced cases, or your operation should also work with `Array`s, `String`s and `View`s,
+the pattern given in the previous section is not enough.
+
+The [`scala-collection-contrib`](https://github.com/scala/scala-collection-contrib) module
+provides a more advanced machinery that handles that:
+
+~~~ scala
+class IntersperseOperation[C, S <: HasSeqOps[C]](coll: C)(implicit val seq: S) {
+  def intersperse[B >: seq.A, That](sep: B)(implicit bf: BuildFrom[C, B, That]): That =
+    bf.fromSpecificIterable(coll)(new View.Intersperse(seq(coll), sep)) // (Assume that there is a `View.Intersperse` implemented somewhere)
+}
+
+implicit def IntersperseOperation[C](coll: C)(implicit seq: HasSeqOps[C]): SeqDecorator[C, seq.type] =
+    new IntersperseOperation(coll)(seq)
+~~~
+
+This pattern makes the `intersperse` operation available to any `Seq` _like_ type (eg. a `SeqView`, an `Array` or a `String`).
 
 ## How do I integrate my collection in the new design?
 
