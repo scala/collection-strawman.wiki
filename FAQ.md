@@ -15,6 +15,7 @@ The following table summarizes the main changes:
 | `collection.Set/Map` no longer have `+` and `-` operations | `xs + 1 - 2` | `xs ++ Set(1) -- Set(2)` | |
 | `collection.Map` no longer have `--` operation | | | |
 | `Seq#union` is deprecated | `xs.union(ys)` | `xs.concat(ys)` | |
+| `Traversable[A]` no longer exists | `def f(xs: Traversable[Int]): Unit` | `def f(xs: Iterable[Int]): Unit` | `v0` |
 | `Stream` is deprecated | `Stream.from(1)` | `LazyList.from(1)` | `v0` |
 | `Stream#append` is deprecated | `xs.append(ys)` | `xs.lazyAppendAll(ys)` | `v0` |
 | `Iterable` no longer has a `sameElements` operation | `xs1.sameElements(xs2)` | `xs1.iterator().sameElements(xs2)` | |
