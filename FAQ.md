@@ -27,6 +27,8 @@ The following table summarizes the main changes:
 | `MapProxy`, `SetProxy`, `SynchronizedX` no longer exist | | | |
 | `SeqForwarder`, `MutableList`, `StreamView` no longer exist | | | |
 
+The “Automatic Migration Rule” column gives the name of the migration rule that can be used to automatically update old code to the new expected form. See https://github.com/scala/scala-collection-compat/ for more details.
+
 Other notable changes are:
 
   - `Iterable.partition` invokes `iterator` twice on non-strict collections and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal
