@@ -216,7 +216,7 @@ res4: Option[scala.collection.immutable.TreeMap[Int,String]] = Some(TreeMap(1 ->
 
 ### Write an operation that can also be applied to a `View`, an `Array` or `String`
 
-For more advanced cases, or your operation should also work with `Array`s, `String`s and `View`s,
+For more advanced cases, or if your operation should also work with `Array`s, `String`s and `View`s,
 the pattern given in the previous section is not enough.
 
 The [`scala-collection-contrib`](https://github.com/scala/scala-collection-contrib) module
