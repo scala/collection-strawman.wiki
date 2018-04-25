@@ -19,6 +19,7 @@ The following table summarizes the main changes:
 | `Seq#union` is replaced with `concat` | `xs.union(ys)` | `xs.concat(ys)` | |
 | `Stream#append` is replaced with `lazyAppendAll` | `xs.append(ys)` | `xs.lazyAppendAll(ys)` | `v0` |
 | `IterableOnce#toIterator` is replaced with `IterableOnce#iterator()` | `xs.toIterator` | `xs.iterator()` | `v0` |
+| `copyToBuffer` has been deprecated | `xs.copyToBuffer(buffer)` | `buffer ++= xs` | `v0` |
 | `Iterable` no longer has a `sameElements` operation | `xs1.sameElements(xs2)` | `xs1.iterator().sameElements(xs2)` | |
 | `TupleNZipped` has been replaced with `LazyZipN` | `(xs, ys).zipped` | `xs.lazyZip(ys)` | `v0` |
 | `collection.breakOut` no longer exists | `val xs: List[Int] = ys.map(f)(collection.breakOut)` | `val xs = ys.view.map(f).to(List)` | |
