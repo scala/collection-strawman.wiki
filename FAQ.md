@@ -1,6 +1,7 @@
 This page should evolve over time, but already be useful now. When more official documentation is available, content can be replaced by links.
 
 # Collection Users
+
 ## What are the breaking changes?
 
 The following table summarizes the main changes:
@@ -14,6 +15,7 @@ The following table summarizes the main changes:
 | `mutable.Set/Map` no longer have an `updated` method | `mutable.Map(1 -> 2).updated(1, 3)` | `mutable.Map(1 -> 2).clone() += 1 -> 3` | |
 | `collection.Set/Map` no longer have `+` and `-` operations | `xs + 1 - 2` | `xs ++ Set(1) -- Set(2)` | |
 | `collection.Map` no longer have `--` operation | | | |
+| `mapValues` and `filterKeys` now return a `MapView` instead of a `Map` | `kvs.mapValues(f)` | `kvs.mapValues(f).toMap` | |
 | `Traversable` and `TraversableOnce` are replaced with `Iterable` and `IterableOnce`, respectively | `def f(xs: Traversable[Int]): Unit` | `def f(xs: Iterable[Int]): Unit` | `NewCollections` |
 | `Stream` is replaced with `LazyList` | `Stream.from(1)` | `LazyList.from(1)` | `NewCollections` |
 | `Seq#union` is replaced with `concat` | `xs.union(ys)` | `xs.concat(ys)` | |
