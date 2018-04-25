@@ -1,25 +1,30 @@
 This page should evolve over time, but already be useful now. When more official documentation is available, content can be replaced by links.
 
 # Collection Users
-
 ## What are the breaking changes?
-  - `collection.breakOut` no longer exists
-  - Method `to[C]` was removed (Note: it might be reintroduced but deprecated)
-  - `MapProxy`, `SetProxy` no longer exist
-  - `SynchronizedX` no longer exist
-  - `SeqForwarder` no longer exists
-  - `MutableList` no longer exists
-  - `TreeMap` / `TreeSet` / `BitSet`: the `to`, `until` and `from` methods are now called `rangeTo`, `rangeUntil` and `rangeFrom`, respectively.
-  - `immutable.Set/Map`: the `+` method no longer has an overload accepting multiple values, so `Set(1) + (2, 3)` is now `Set(1) + 2 + 3`
-  - `mutable.Set/Map` no longer has a `+` method, so `mutable.Set(1) + 2` is now `mutable.Set(1).clone() += 2` (https://github.com/scala/collection-strawman/issues/375)
-  - `mutable.Set/Map` no longer has an `updated` method, so `mutable.Map(1 -> 2).updated(1, 3)` is no `mutable.Map(1 -> 2).clone() += 1 -> 3`
-  - `Iterable` no longer has a `sameElements` method, call `.iterator()` first
-  - `collection.Seq.union` is deprecated, use `++`
-  - `collection.Set/Map` no longer have `+` methods, so use `++` (???)
-  - `collection.Map` no longer has `-` or `--` methods
-  - `LinearSeq` no longer has a companion-apply, use `List()`
-  - `Iterable.partition` invokes `iterator` twice on non-strict collections and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal.
-  - `Stream.append` is deprecated, use `Stream.lazyAppendedAll`
+
+The following table summarizes the main changes:
+
+| Description | Old Code | New Code | Automatic Migration Rule |
+| ----------- | -------- | -------- | ------------------------ |
+| Method `to[C[_]]` has been removed (it might be reintroduced but deprecated, though) | `xs.to[List]` | `xs.to(List)` | `v0` |
+| `SortedSet`: the `to`, `until` and `from` methods are now called `rangeTo`, `rangeUntil` and `rangeFrom`, respectively | `xs.until(42)` | `xs.rangeUntil(42)` | |
+| `immutable.Set/Map`: the `+` operation no longer has an overload accepting multiple values | `Set(1) + (2, 3)` | `Set(1) + 2 + 3` | |
+| `mutable.Set/Map` no longer have a `+` operation | `mutable.Set(1) + 2` | `mutable.Set(1).clone() += 2` | |
+| `mutable.Set/Map` no longer have an `updated` method | `mutable.Map(1 -> 2).updated(1, 3)` | `mutable.Map(1 -> 2).clone() += 1 -> 3` | |
+| `collection.Set/Map` no longer have `+` and `-` operations | `xs + 1 - 2` | `xs ++ Set(1) -- Set(2)` | |
+| `collection.Map` no longer have `--` operation | | | |
+| `Seq#union` is deprecated | `xs.union(ys)` | `xs.concat(ys)` | |
+| `Stream#append` is deprecated | `xs.append(ys)` | `xs.lazyAppendAll(ys)` | `v0` |
+| `Iterable` no longer has a `sameElements` operation | `xs1.sameElements(xs2)` | `xs1.iterator().sameElements(xs2)` | |
+| `collection.breakOut` no longer exists | `val xs: List[Int] = ys.map(f)(collection.breakOut)` | `val xs = ys.view.map(f).to(List)` | |
+| `LinearSeq` no longer has a companion-apply | `LinearSeq(1, 2, 3)` | `List(1, 2, 3)` | |
+| `MapProxy`, `SetProxy`, `SynchronizedX` no longer exist | | | |
+| `SeqForwarder`, `MutableList`, `StreamView` no longer exist | | | |
+
+Other notable changes are:
+
+  - `Iterable.partition` invokes `iterator` twice on non-strict collections and assumes it gets two iterators over the same elements. Strict subclasses override `partition` do perform only a single traversal
   - `scala.Seq[+A]` is now `scala.collection.immutable.Seq[A]` (this also affects varargs methods).
   - The new collections makes more use of overloading. For instance, `Map.map` is overloaded:
 
@@ -37,7 +42,6 @@ This page should evolve over time, but already be useful now. When more official
               You can make this conversion explicit by writing `f _` or `f(_)` instead of `f`.
         scala> Map(1 -> "a").map(f _)
         res10: scala.collection.immutable.Map[Int,String] = ChampHashMap(2 -> a)
-  - StreamView no longer exists https://github.com/scala/collection-strawman/issues/543
 
 ## Are there new collection types?
 
