@@ -79,8 +79,6 @@ def groupMapReduce[K, B](key: A => K)(f: A => B)(g: (B, B) => B): Map[K, B]
 `groupMap` is equivalent to `groupBy(key).mapValues(_.map(f))`.
 `groupMapReduce` is equivalent to `groupBy(key).mapValues(_.map(f).reduce(g))`.
 
-You typically want to replace existing calls to
-
 ### Other operations
 
 Additional operations are provided by the `scala-collection-contrib` module. You can
