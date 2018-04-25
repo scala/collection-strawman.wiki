@@ -29,7 +29,8 @@ The following table summarizes the main changes:
 | `MapProxy`, `SetProxy`, `SynchronizedX` no longer exist | | | |
 | `SeqForwarder`, `MutableList`, `StreamView` no longer exist | | | |
 
-The “Automatic Migration Rule” column gives the name of the migration rule that can be used to automatically update old code to the new expected form. See https://github.com/scala/scala-collection-compat/ for more details.
+The “Automatic Migration Rule” column gives the name of the migration rule that can be used to automatically update old code to the new expected form. See https://github.com/scala/scala-collection-compat/ for more
+details on how to use it.
 
 Other notable changes are:
 
@@ -56,6 +57,8 @@ Other notable changes are:
     You can read more about the new design [here](http://scala-lang.org/blog/2017/11/28/view-based-collections.html).
 
 ## Are there new collection types?
+
+`scala.collection.immutable.ImmutableArray` is an immutable sequence backed by an array. It is used to pass varargs parameters.
 
 The [`scala-collection-contrib`](https://github.com/scala/scala-collection-contrib) module provides decorators enriching the collections with new operations. You can
 think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
@@ -113,9 +116,28 @@ insert and remove operations.
 
 ## How do I cross-build my project against Scala 2.12 and Scala 2.13?
 
-  - Compat library
-  - Accept some deprecation warnings (?)
-  - sbt's version-specific source folders if necessary, but should not be
+We will eventually provide a `CrossCompat` migration rule (see [scala/scala-collection-compat#19](https://github.com/scala/scala-collection-compat/issues/19)) that
+will rewrite old code into code that cross-compiles with 2.13 _and_ with older Scala versions.
+
+That being said, we expect most usages to be compatible with 2.13 (at the cost of some warnings, sometimes).
+
+If your code does not compile with 2.13, you can migrate it and use the [`scala-collection-compat`](https://github.com/scala/scala-collection-compat) module to make the
+new code compile with older Scala versions.
+
+Finally, if your code uses features that are not supported by the `scala-collection-compat` library (typically, if you implement a custom collection type),
+you will have to use different source directories per Scala version:
+
+~~~ scala
+// Adds a `src/main/scala-2.13+` source directory for Scala 2.13 and newer
+// and a `src/main/scala-2.13-` source directory for Scala version older than 2.13
+unmanagedSourceDirectories in Compile += {
+  val sourceDir = (sourceDirectory in Compile).value
+  CrossVersion.partialVersion(scalaVersion.value) match {
+    case Some((2, n)) if n >= 13 => sourceDir / "scala-2.13+"
+    case _                       => sourceDir / "scala-2.13-"
+  }
+}
+~~~
 
 Examples
   - https://github.com/scala/scala-parser-combinators/pull/134/files
