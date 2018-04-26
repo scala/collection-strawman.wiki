@@ -18,7 +18,6 @@ The following table summarizes the breaking changes:
 | `Iterable` no longer has a `sameElements` operation | `xs1.sameElements(xs2)` | `xs1.iterator().sameElements(xs2)` | |
 | `collection.breakOut` no longer exists | `val xs: List[Int] = ys.map(f)(collection.breakOut)` | `val xs = ys.view.map(f).to(List)` | |
 | `LinearSeq` no longer has a companion-apply | `LinearSeq(1, 2, 3)` | `List(1, 2, 3)` | |
-| `MapProxy`, `SetProxy`, `SynchronizedX` no longer exist | | | |
 | `SeqForwarder`, `MutableList`, `StreamView` no longer exist | | | |
 
 The “Automatic Migration Rule” column gives the name of the migration rule that can be used to automatically update old code to the new expected form. See https://github.com/scala/scala-collection-compat/ for more
@@ -62,6 +61,14 @@ The following table lists the changes that continue to work with a deprecation w
 | `IterableOnce#toIterator` is replaced with `IterableOnce#iterator()` | `xs.toIterator` | `xs.iterator()` | `NewCollections` |
 | `copyToBuffer` has been deprecated | `xs.copyToBuffer(buffer)` | `buffer ++= xs` | `NewCollections` |
 | `TupleNZipped` has been replaced with `LazyZipN` | `(xs, ys).zipped` | `xs.lazyZip(ys)` | `NewCollections` |
+
+## Deprecated things in 2.12 that have been removed in 2.13
+
+- `collection.convert.JavaConversions`. Use `collection.convert.JavaConverters` instead ;
+- `collection.mutable.MutableList` (was not deprecated in 2.12 but was considered to be an implementation detail for implementing other collections). Use an `ArrayDeque` instead, or a `List` and a `var` ;
+- `collection.immutable.Stack`. Use a `List` instead ;
+- `StackProxy`, `MapProxy`, `SetProxy`, `SeqProxy`, etc. No replacement ;
+- `SynchronizedMap`, `SynchronizedBuffer`, etc. Use `java.util.concurrent` instead ;
 
 ## Are there new collection types?
 
