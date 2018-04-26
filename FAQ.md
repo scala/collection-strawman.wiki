@@ -80,9 +80,7 @@ The following collections are provided:
 
 ## Are there new operations on collections?
 
-### Partitionning operations
-
-The following new operations are available:
+The following new partitioning operations are available:
 
 ~~~ scala
 def groupMap[K, B](key: A => K)(f: A => B): Map[K, CC[B]] // (Where `CC` can be `List`, for instance)
@@ -90,11 +88,25 @@ def groupMapReduce[K, B](key: A => K)(f: A => B)(g: (B, B) => B): Map[K, B]
 ~~~
 
 `groupMap` is equivalent to `groupBy(key).mapValues(_.map(f))`.
+
 `groupMapReduce` is equivalent to `groupBy(key).mapValues(_.map(f).reduce(g))`.
 
-### Other operations
+Mutable collections now have transformation operations that modify the collection in place:
 
-Additional operations are provided by the `scala-collection-contrib` module. You can
+~~~ scala
+def mapInPlace(f: A => A): this.type
+def flatMapInPlace(f: A => IterableOnce[A]): this.type
+def filterInPlace(p: A => Boolean): this.type
+def patchInPlace(from: Int, patch: scala.collection.Seq[A], replaced: Int): this.type
+~~~
+
+Another new operation is `distinctBy`:
+
+~~~ scala
+def distinctBy[B](f: A => B): C // (Where `C` can be `List[Int]`, for instance)
+~~~
+
+Last, additional operations are provided by the `scala-collection-contrib` module. You can
 think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
 we might eventually move them.
 
