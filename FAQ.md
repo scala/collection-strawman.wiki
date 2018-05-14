@@ -46,6 +46,7 @@ Other notable changes are:
         res10: scala.collection.immutable.Map[Int,String] = ChampHashMap(2 -> a)
   - `View`s have been completely redesigned and we expect their usage to have a more predictable evaluation model.
     You can read more about the new design [here](http://scala-lang.org/blog/2017/11/28/view-based-collections.html).
+  - `mutable.ArraySeq` (which wraps an `Array[AnyRef]` in 2.12, meaning that primitives were boxed in the array) can now wrap boxed and unboxed arrays. `mutable.ArraySeq` in 2.13 is in fact equivalent to `WrappedArray` in 2.12, there are specialized subclasses for primitive arrays. Note that a `mutable.ArraySeq` can be used either way for primitive arrays (TODO: document how). `WrappedArray` is deprecated.
 
 ## Beaking changes with old syntax still supported
 
@@ -169,10 +170,6 @@ Examples
   - https://github.com/scala/scala-parser-combinators/pull/134/files
   - https://github.com/scala/scala-xml/compare/master...lrytz:newCollections?expand=1
   - Some other examples are listed here: https://github.com/scala/community-builds/issues/710
-
-## New deprecations
-
-  - `mutable.ArraySeq` (which wraps an `Array[AnyRef]` in 2.12, meaning that primitives were boxed in the array) can now wrap boxed and unboxed arrays. `mutable.ArraySeq` in 2.13 is in fact equivalent to `WrappedArray` in 2.12, there are specialized subclasses for primitive arrays. Note that a `mutable.ArraySeq` can be used either way for primitive arrays (TODO: document how).
 
 # Collection Implementers
 
