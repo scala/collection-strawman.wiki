@@ -72,7 +72,7 @@ The following table lists the changes that continue to work with a deprecation w
 
 ## Are there new collection types?
 
-`scala.collection.immutable.ImmutableArray` is an immutable sequence backed by an array. It is used to pass varargs parameters.
+`scala.collection.immutable.ArraySeq` is an immutable sequence backed by an array. It is used to pass varargs parameters.
 
 The [`scala-collection-contrib`](https://github.com/scala/scala-collection-contrib) module provides decorators enriching the collections with new operations. You can
 think of this artifact as an incubator: if we get evidence that these operations should be part of the core,
