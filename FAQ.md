@@ -15,7 +15,7 @@ The following table summarizes the breaking changes:
 | `collection.Set/Map` no longer have `+` and `-` operations | `xs + 1 - 2` | `xs ++ Set(1) -- Set(2)` | |
 | `collection.Map` no longer have `--` operation | | | |
 | `mapValues` and `filterKeys` now return a `MapView` instead of a `Map` | `kvs.mapValues(f)` | `kvs.mapValues(f).toMap` | |
-| `Iterable` no longer has a `sameElements` operation | `xs1.sameElements(xs2)` | `xs1.iterator().sameElements(xs2)` | |
+| `Iterable` no longer has a `sameElements` operation | `xs1.sameElements(xs2)` | `xs1.iterator.sameElements(xs2)` | |
 | `collection.breakOut` no longer exists | `val xs: List[Int] = ys.map(f)(collection.breakOut)` | `val xs = ys.view.map(f).to(List)` | |
 | `LinearSeq` no longer has a companion-apply | `LinearSeq(1, 2, 3)` | `List(1, 2, 3)` | |
 | `SeqForwarder`, `MutableList`, `StreamView` no longer exist | | | |
@@ -58,7 +58,7 @@ The following table lists the changes that continue to work with a deprecation w
 | `Stream` is replaced with `LazyList` | `Stream.from(1)` | `LazyList.from(1)` | `NewCollections` |
 | `Seq#union` is replaced with `concat` | `xs.union(ys)` | `xs.concat(ys)` | |
 | `Stream#append` is replaced with `lazyAppendAll` | `xs.append(ys)` | `xs.lazyAppendAll(ys)` | `NewCollections` |
-| `IterableOnce#toIterator` is replaced with `IterableOnce#iterator()` | `xs.toIterator` | `xs.iterator()` | `NewCollections` |
+| `IterableOnce#toIterator` is replaced with `IterableOnce#iterator` | `xs.toIterator` | `xs.iterator` | `NewCollections` |
 | `copyToBuffer` has been deprecated | `xs.copyToBuffer(buffer)` | `buffer ++= xs` | `NewCollections` |
 | `TupleNZipped` has been replaced with `LazyZipN` | `(xs, ys).zipped` | `xs.lazyZip(ys)` | `NewCollections` |
 
@@ -208,7 +208,7 @@ traversals:
 ~~~ scala
 implicit class SumByOperation[A](coll: IterableOnce[A]) {
   def sumBy[B](f: A => B)(implicit num: Numeric[B]): B = {
-    val it = coll.iterator()
+    val it = coll.iterator
     var result = f(it.next())
     while (it.hasNext()) {
       result = num.plus(result, it.next())
