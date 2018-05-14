@@ -172,7 +172,7 @@ Examples
 
 ## New deprecations
 
-  - `ArraySeq` is deprecated. 2.12 had both `WrappedArray` and `ArraySeq`, where `WrappedArray` has specialized subclasses for primitive arrays. `ArraySeq` is backed by an object array, primitives are boxed. In 2.13, `WrappedArray` can be used either way for primitive arrays (TODO: document how).
+  - `mutable.ArraySeq` (which wraps an `Array[AnyRef]` in 2.12, meaning that primitives were boxed in the array) can now wrap boxed and unboxed arrays. `mutable.ArraySeq` in 2.13 is in fact equivalent to `WrappedArray` in 2.12, there are specialized subclasses for primitive arrays. Note that a `mutable.ArraySeq` can be used either way for primitive arrays (TODO: document how).
 
 # Collection Implementers
 
