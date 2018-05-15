@@ -143,30 +143,27 @@ insert and remove operations.
 
 ## How do I cross-build my project against Scala 2.12 and Scala 2.13?
 
-We will eventually provide a `CrossCompat` migration rule (see [scala/scala-collection-compat#19](https://github.com/scala/scala-collection-compat/issues/19)) that
-will rewrite old code into code that cross-compiles with 2.13 _and_ with older Scala versions.
+Most usages of collections are compatible and can cross-compile 2.12 and 2.13 (at the cost of some warnings, sometimes).
 
-That being said, we expect most usages to be compatible with 2.13 (at the cost of some warnings, sometimes).
+If you cannot get your code to cross-compile, there are various solutions
+  - You can maintain a separate branch with the changes for 2.13 and publish releases for 2.13 from this branch.
+  - You can put source files that don't cross-compile in separate directories and configure sbt to assemble the sources according to the Scala version (see also the examples below):
 
-If your code does not compile with 2.13, you can migrate it and use the [`scala-collection-compat`](https://github.com/scala/scala-collection-compat) module to make the
-new code compile with older Scala versions.
+        // Adds a `src/main/scala-2.13+` source directory for Scala 2.13 and newer
+        // and a `src/main/scala-2.13-` source directory for Scala version older than 2.13
+        unmanagedSourceDirectories in Compile += {
+          val sourceDir = (sourceDirectory in Compile).value
+          CrossVersion.partialVersion(scalaVersion.value) match {
+            case Some((2, n)) if n >= 13 => sourceDir / "scala-2.13+"
+            case _                       => sourceDir / "scala-2.13-"
+          }
+        }
 
-Finally, if your code uses features that are not supported by the `scala-collection-compat` library (typically, if you implement a custom collection type),
-you will have to use different source directories per Scala version:
+  - You can use the [`scala-collection-compat`](https://github.com/scala/scala-collection-compat) library, which makes some of 2.13's APIs available to 2.11 and 2.12. This solution does not always work, for example if your library implements custom collection types.
 
-~~~ scala
-// Adds a `src/main/scala-2.13+` source directory for Scala 2.13 and newer
-// and a `src/main/scala-2.13-` source directory for Scala version older than 2.13
-unmanagedSourceDirectories in Compile += {
-  val sourceDir = (sourceDirectory in Compile).value
-  CrossVersion.partialVersion(scalaVersion.value) match {
-    case Some((2, n)) if n >= 13 => sourceDir / "scala-2.13+"
-    case _                       => sourceDir / "scala-2.13-"
-  }
-}
-~~~
+Note that the `scala-collection-compat` library has not fully stabilized yet. We expect that new, binary incompatible versions of this library will be published (for 2.11, 2.12) until Scala 2.13 is getting close to its final state. Therefore you might want to avoid adding a dependency on that library to your 2.11 / 2.12 artifacts for the time being.
 
-Examples
+Examples of libraries that cross-compile with separate source directories:
   - https://github.com/scala/scala-parser-combinators/pull/134/files
   - https://github.com/scala/scala-xml/compare/master...lrytz:newCollections?expand=1
   - Some other examples are listed here: https://github.com/scala/community-builds/issues/710
