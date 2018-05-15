@@ -1,4 +1,4 @@
-This page should evolve over time, but already be useful now. When more official documentation is available, content can be replaced by links.
+This page is intended for Scala users (and library maintainers) that are familiar with the Scala 2.12 collections library. End-user oriented documentation will be made available later.
 
 # Collection Users
 
