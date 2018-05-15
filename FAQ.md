@@ -145,7 +145,7 @@ insert and remove operations.
 
 Most usages of collections are compatible and can cross-compile 2.12 and 2.13 (at the cost of some warnings, sometimes).
 
-If you cannot get your code to cross-compile, there are various solutions
+If you cannot get your code to cross-compile, there are various solutions:
   - You can maintain a separate branch with the changes for 2.13 and publish releases for 2.13 from this branch.
   - You can put source files that don't cross-compile in separate directories and configure sbt to assemble the sources according to the Scala version (see also the examples below):
 
