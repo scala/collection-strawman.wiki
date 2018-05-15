@@ -1,5 +1,7 @@
 This page is intended for Scala users (and library maintainers) that are familiar with the Scala 2.12 collections library. End-user oriented documentation will be made available later.
 
+See also the [2.13.0-M4 release notes](https://github.com/scala/scala/releases/tag/v2.13.0-M4).
+
 # Collection Users
 
 ## What are the breaking changes?
