@@ -1,8 +1,10 @@
 This page is intended for Scala users (and library maintainers) that are familiar with the Scala 2.12 collections library. End-user oriented documentation will be made available later.
 
-See also the [2.13.0-M4 release notes](https://github.com/scala/scala/releases/tag/v2.13.0-M4).
-
 # Collection Users
+
+## What are the major changes?
+
+See the list at the top of the [2.13.0-M4 release notes](https://github.com/scala/scala/releases/tag/v2.13.0-M4).
 
 ## What are the breaking changes?
 
@@ -50,7 +52,7 @@ Other notable changes are:
     You can read more about the new design [here](http://scala-lang.org/blog/2017/11/28/view-based-collections.html).
   - `mutable.ArraySeq` (which wraps an `Array[AnyRef]` in 2.12, meaning that primitives were boxed in the array) can now wrap boxed and unboxed arrays. `mutable.ArraySeq` in 2.13 is in fact equivalent to `WrappedArray` in 2.12, there are specialized subclasses for primitive arrays. Note that a `mutable.ArraySeq` can be used either way for primitive arrays (TODO: document how). `WrappedArray` is deprecated.
 
-## Beaking changes with old syntax still supported
+## Breaking changes with old syntax still supported
 
 The following table lists the changes that continue to work with a deprecation warning.
 
