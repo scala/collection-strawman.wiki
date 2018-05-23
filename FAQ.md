@@ -168,8 +168,8 @@ If you cannot get your code to cross-compile, there are various solutions:
 Note that the `scala-collection-compat` library has not fully stabilized yet. We expect that new, binary incompatible versions of this library will be published (for 2.11, 2.12) until Scala 2.13 is getting close to its final state. Therefore you might want to avoid adding a dependency on that library to your 2.11 / 2.12 artifacts for the time being.
 
 Examples of libraries that cross-compile with separate source directories:
+  - https://github.com/scala/scala-parser-combinators/pull/152
   - https://github.com/scala/scala-xml/pull/222
-  - https://github.com/scala/scala-parser-combinators/pull/134/files
   - Some other examples are listed here: https://github.com/scala/community-builds/issues/710
 
 # Collection Implementers
