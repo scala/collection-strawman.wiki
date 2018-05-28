@@ -260,7 +260,7 @@ This pattern makes the `intersperse` operation available to any `Seq` _like_ typ
 
 ## How do I integrate my collection in the new design?
 
-Read the draft document on the design of the Scala 2.13 collections: https://github.com/scalacenter/docs.scala-lang/blob/collection-strawman/_overviews/core/architecture-of-scala-collections.md
+Read the draft document on the design of the Scala 2.13 collections: https://github.com/julienrf/docs.scala-lang/blob/architecture-scala-213-collections/_overviews/core/architecture-of-scala-213-collections.md
 
 ## Which methods should I overload to support the “same result type” principle?
 
