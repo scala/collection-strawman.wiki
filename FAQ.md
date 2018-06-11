@@ -23,7 +23,7 @@ The following table summarizes the breaking changes:
 | `collection.breakOut` no longer exists | `val xs: List[Int] = ys.map(f)(collection.breakOut)` | `val xs = ys.view.map(f).to(List)` | |
 | `LinearSeq` no longer has a companion-apply | `LinearSeq(1, 2, 3)` | `List(1, 2, 3)` | |
 | `SeqForwarder`, `MutableList`, `StreamView` no longer exist | | | |
-| `zip` on `Map[K, V]` now returns an `Iterable` | `Map(1 -> true).zip(List("foo"))` | `Map(1 -> true).zip(List("foo")).toMap` |
+| `zip` on `Map[K, V]` now returns an `Iterable` | `map.zip(iterable)` | `map.zip(iterable).toMap` |
 
 The “Automatic Migration Rule” column gives the name of the migration rule that can be used to automatically update old code to the new expected form. See https://github.com/scala/scala-collection-compat/ for more
 details on how to use it.
