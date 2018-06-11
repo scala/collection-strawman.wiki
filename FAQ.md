@@ -276,7 +276,7 @@ these operations to return a more specific type.
 
  Collection    | Operations
 ---------------|--------------
-`Iterable`     | `map`, `flatMap`, `collect`, `scanLeft`, `scanRight`, `groupMap`, `concat`, `zip`, `zipAll`, `unzip`
+`Iterable`     | `map`, `flatMap`, `collect`, `scanLeft`, `scanRight`, `groupMap`, `concat`, `zip`, `zipWithIndex`, `zipAll`, `unzip`
 `Seq`          | `prepended`, `appended`, `prependedAll`, `appendedAll`, `padTo`, `patch`
 `immutable.Seq`| `updated`
 `SortedSet`    | `map`, `flatMap`, `collect`, `zip`
