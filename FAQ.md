@@ -267,6 +267,12 @@ This pattern makes the `intersperse` operation available to any `Seq` _like_ typ
 
 See the [online documentation](https://docs.scala-lang.org/overviews/core/custom-collections.html)
 
+The API of the template traits has changed:
+- they used to be suffixed by “Like” (e.g. `SeqLike`), whereas they are now suffixed by “Ops” (e.g. `SeqOps`),
+- they used to abstract over the collection type of transformation operations, they now abstract over both
+  the collection type and the collection type constructor: `SeqLike[+A, +Repr]` has been replaced with
+  `SeqOps[+A, +CC[_], +C]`.
+
 ## Which methods should I overload to support the “same result type” principle?
 
 You want to add overloads to specialize a transformation operations such that they return a more specific result. Examples are:
