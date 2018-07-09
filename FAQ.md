@@ -71,6 +71,7 @@ The following table lists the changes that continue to work with a deprecation w
 | `TupleNZipped` has been replaced with `LazyZipN` | `(xs, ys).zipped` | `xs.lazyZip(ys)` | `NewCollections` |
 | `retain` has been renamed to `filterInPlace` | `xs.retain(f)` | `xs.filterInPlace(f.tupled)` | `NewCollections` |
 | `:/` and `/:` operators have been deprecated | `(xs :\ y)(f)` | `xs.foldRight(y)(f)` | `NewCollections`, `CrossCompat` |
+| `companion` operation has been renamed to `iterableFactory` | `xs.companion` | `xs.iterableFactory` |  |
  
 ## Deprecated things in 2.12 that have been removed in 2.13
 
