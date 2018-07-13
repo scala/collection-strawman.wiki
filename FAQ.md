@@ -22,12 +22,38 @@ The following table summarizes the breaking changes:
 | `Iterable` no longer has a `sameElements` operation | `xs1.sameElements(xs2)` | `xs1.iterator.sameElements(xs2)` | `NewCollections`, `CrossCompat` |
 | `collection.breakOut` no longer exists | `val xs: List[Int] = ys.map(f)(collection.breakOut)` | `val xs = ys.iterator.map(f).to(List)` | `NewCollections` |
 | `LinearSeq` no longer has a companion-apply | `LinearSeq(1, 2, 3)` | `List(1, 2, 3)` | `NewCollections`, `CrossCompat` |
-| `SeqForwarder`, `MutableList`, `StreamView`, `Mutable`, `Immutable`, `Sizing`, `SliceInterval`, `IndexedSeqOptimized` no longer exist | | | |
 | `zip` on `Map[K, V]` now returns an `Iterable` | `map.zip(iterable)` | `map.zip(iterable).toMap` | `Experimental` |
 | `ArrayBuilder.make` does not accept parens anymore | `ArrayBuilder.make[Int]()` | `ArrayBuilder.make[Int]` | `NewCollections`, `CrossCompat` |
 
 The “Automatic Migration Rule” column gives the name of the migration rule that can be used to automatically update old code to the new expected form. See https://github.com/scala/scala-collection-compat/ for more
 details on how to use it.
+
+Some classes have been removed, made private or have no equivalent in the new design:
+
+- `ArrayStack`,
+- `mutable.FlatHashTable`,
+- `mutable.HashTable`,
+- `History`,
+- `Immutable`,
+- `IndexedSeqOptimized`,
+- `LazyBuilder`,
+- `mutable.LinearSeq`,
+- `LinkedEntry`,
+- `MapBuilder`,
+- `Mutable`,
+- `MutableList`,
+- `Publisher`,
+- `ResizableArray`,
+- `RevertibleHistory`,
+- `SeqForwarder`,
+- `SetBuilder`,
+- `Sizing`,
+- `SliceInterval`,
+- `StackBuilder`,
+- `StreamView`,
+- `Subscriber`,
+- `Undoable`,
+- `WrappedArrayBuilder`.
 
 Other notable changes are:
 
